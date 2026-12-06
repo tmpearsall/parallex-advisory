@@ -1,5 +1,5 @@
 /* Parallex: calm, light, built for people deciding where to put their own money.
-   Cranberry and warm gold on a cream paper ground, a deep cranberry for headlines and buttons, a serif for headlines, a clean sans for everything else.
+   Deep cranberry page, cream headlines, gold links and buttons, cream cards for content, a serif for headlines, a clean sans for everything else.
    (Token names --navy/--brass are kept from the first design; their values are now cranberry and gold.) */
 :root{
   --navy:#6d1a3c;--navy-2:#8a2650;--sage:#f6e8ec;--sage-2:#ead0d8;--sand:#f4e6dc;
@@ -183,3 +183,69 @@ sup .cite{text-decoration:none;font-weight:600;color:var(--brass)}
 .post-body .video-frame { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
 .post-body .video-frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 .post-body .video-figure figcaption { font-size: 0.9em; opacity: 0.8; margin-top: 0.5em; }
+
+/* ===== Cranberry page background (override layer; the tokens above remain the light palette used inside cream cards) ===== */
+:root{--bgc:#5a1535;--bgc-2:#4a102b;--bgc-3:#3d0d24;--cream:#fbf1ee;--soft:#efd6dd;--gold:#f2b950;--gold-2:#ffd27a;--inkc:#3a0f22}
+body{background:var(--bgc);color:var(--soft)}
+h1,h2,h3{color:var(--cream)}
+.hero em{color:var(--gold)}
+a{color:var(--gold);text-decoration-color:rgba(242,185,80,.55)}
+a:hover{color:var(--gold-2)}
+.top{background:rgba(90,21,53,.93);border-bottom:1px solid rgba(255,255,255,.12)}
+nav a{color:var(--cream)}nav a:hover{color:var(--gold)}
+.btn,.hero .btn,.foot .btn,.cta-band .btn{background:var(--gold);color:var(--inkc)!important}
+.btn:hover,.hero .btn:hover,.foot .btn:hover,.cta-band .btn:hover{background:var(--gold-2)}
+.btn.ghost,.hero .btn.ghost{background:transparent;color:var(--cream)!important;box-shadow:inset 0 0 0 1.5px var(--cream)}
+.btn.ghost:hover,.hero .btn.ghost:hover{background:var(--cream);color:var(--inkc)!important}
+.hero{background:radial-gradient(900px 420px at 92% -25%,rgba(242,185,80,.22) 0%,transparent 62%),linear-gradient(165deg,#6d1a3c,#4f1230);color:var(--cream);border-bottom:1px solid rgba(255,255,255,.1)}
+.hero h1{color:var(--cream)}
+.hero p,.hero-page .lede-on-dark{color:var(--soft)}
+.hero .eyebrow,.hero-page .eyebrow,.eyebrow{color:var(--gold)}
+.assure{border-left-color:var(--gold)}
+.assure li{border-top-color:rgba(255,255,255,.14);color:var(--soft)}
+.assure svg{stroke:var(--gold)}
+.assure b{color:var(--cream)}
+section.block+section.block{border-top-color:rgba(255,255,255,.1)}
+section.block.alt{background:var(--bgc-2)}
+.prose p,.page .prose>p,.legal p,.legal li,.step p{color:var(--soft)}
+.card,.pc,form.intro,.empty{background:#fffcf8;color:#2a1f24;border-color:#eadbd6}
+.card h3,.pc h3 a,.card p,.pc p{color:inherit}
+.card h3,.pc h3 a{color:#6d1a3c}
+.card p,.pc p{color:#6b5a60}
+.cols .card{border-top-color:#ead0d8}
+.pc .date{color:#9a5b12}
+a.chip,.chip{background:#f8e4dc;color:#7a2a3e}
+.chip.on{background:#6d1a3c;color:#fff}
+label{color:var(--cream)}
+form.intro label{color:#6d1a3c}
+.foot{background:var(--bgc-3);color:#e6cbd3;border-top:1px solid rgba(255,255,255,.1)}
+.foot a{color:var(--gold)}.foot a:hover{color:var(--gold-2)}
+.foot h4{color:var(--cream)}
+.foot .fine{border-top-color:rgba(255,255,255,.14);color:#c9a9b3}
+.post-hero{background:transparent;border-bottom:1px solid rgba(255,255,255,.1)}
+.crumbs,.crumbs a{color:var(--soft)}
+.post-body{color:var(--soft)}
+.post-body blockquote{color:var(--cream);border-left-color:var(--gold)}
+.post-body th{background:rgba(255,255,255,.1);color:var(--cream)}
+.post-body th,.post-body td,th,td{border-color:rgba(255,255,255,.2)}
+.post-body li[id^="src-"]{color:#d9bcc6}
+sup .cite,.post-body sup a{color:var(--gold)}
+.cta-band{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:var(--cream)}
+.cta-band h3{color:var(--cream)}
+.post-cover img,.post-body img{border-color:rgba(255,255,255,.18)}
+.muted,.lede,.hint{color:var(--soft)}
+.step .n{background:var(--gold);color:var(--inkc)}
+.step:not(:last-child)::before{background:rgba(255,255,255,.2)}
+.step .tag{background:rgba(255,255,255,.12);color:var(--cream)}
+.facts li{border-top-color:rgba(255,255,255,.14);color:var(--soft)}.facts b{color:var(--cream)}
+/* text inside cream cards and the intro form stays dark */
+.card .muted,.card .hint,.card .lede,form.intro .hint,form.intro .muted{color:#6b5a60}
+.card .facts li{color:#6b5a60;border-top-color:#eadbd6}.card .facts b{color:#6d1a3c}
+.card a:not(.btn):not(.chip),form.intro a:not(.btn){color:#6d1a3c;text-decoration-color:#f2b950}
+.card a:not(.btn):not(.chip):hover,form.intro a:not(.btn):hover{color:#8a2650}
+.card .discretion,.discretion{color:#6d1a3c}.discretion p{color:#6b5a60}.discretion svg{color:#9a5b12}
+.card h3,.card.discretion h3,.side.card h3{color:#6d1a3c}
+.portrait-fig figcaption{color:var(--soft)}
+.card .portrait-fig figcaption{color:#6b5a60}
+.errors{color:#5a2418}
+input,select,textarea{color:#2a1f24}
