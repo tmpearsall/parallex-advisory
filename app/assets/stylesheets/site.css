@@ -141,6 +141,7 @@ a.chip:hover{background:#f1cfc4;color:#7a2a3e}
 .post-body h2{font-size:1.65rem;margin:2em 0 .6em}
 .post-body blockquote{margin:1.6em 0;padding:4px 0 4px 22px;border-left:3px solid var(--brass-bright);color:var(--navy);font-size:1.2rem;font-style:italic}
 .post-body figure,.post-image{margin:30px 0}.post-body img,.post-image img{max-width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line)}
+.post-body video{width:100%;height:auto;display:block;margin:30px 0;border-radius:var(--r);border:1px solid var(--line)}
 .post-body table{border-collapse:collapse;width:100%;font:.92rem var(--sans);margin:18px 0;display:block;overflow-x:auto}
 .post-body th,.post-body td{border:1px solid var(--line);padding:8px 10px;text-align:left}
 .post-body th{background:#f5e4e0}
