@@ -8,7 +8,7 @@
   <%# Link previews (LinkedIn, Facebook, X): a post sets its own image with content_for :og_image; every other page uses the logo. %>
   <% og_title = content_for?(:title) ? "#{content_for(:title)} · Parallex" : "Parallex — Technical leadership for investors" %>
   <% og_desc = content_for?(:description) ? content_for(:description) : site_desc %>
-  <% og_image = content_for?(:og_image) ? content_for(:og_image).to_s : "#{request.base_url}/logo-200-v2.jpg" %>
+  <% og_image = content_for?(:og_image) ? content_for(:og_image).to_s : "#{request.base_url}/og-default.png" %>
   <% og_image = request.base_url + og_image if og_image.start_with?("/") %>
   <meta property="og:site_name" content="Parallex">
   <meta property="og:type" content="<%= content_for?(:og_type) ? content_for(:og_type) : 'website' %>">
@@ -16,12 +16,16 @@
   <meta property="og:description" content="<%= og_desc %>">
   <meta property="og:url" content="<%= request.base_url + request.path %>">
   <meta property="og:image" content="<%= og_image %>">
-  <meta name="twitter:card" content="<%= content_for?(:og_image) ? 'summary_large_image' : 'summary' %>">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="<%= og_title %>">
   <meta name="twitter:description" content="<%= og_desc %>">
   <meta name="twitter:image" content="<%= og_image %>">
+  <link rel="canonical" href="<%= request.base_url + request.path %>">
+  <link rel="alternate" type="application/rss+xml" title="Parallex blog" href="<%= request.base_url %>/feed.xml">
   <link rel="icon" href="/logo-200-v2.jpg">
   <link rel="apple-touch-icon" href="/logo-200-v2.jpg">
+  <script type="application/ld+json"><%= raw({ "@context" => "https://schema.org", "@type" => "Organization", "name" => "Parallex", "legalName" => "Parallex LLC", "url" => "#{request.base_url}/", "logo" => "#{request.base_url}/logo-200-v2.jpg", "description" => site_desc, "foundingDate" => "2009" }.to_json.gsub("<", "\\u003c")) %></script>
+  <%= yield :jsonld %>
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
   <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -1,14 +1,15 @@
 <% content_for :title, @post.title %>
-<% content_for :description, truncate(@post.summary.to_s, length: 150) if @post.summary.present? %>
+<% content_for :description, truncate(@post.summary.to_s, length: 155, separator: " ") if @post.summary.present? %>
 <% content_for :og_image, @post.image_url if @post.image_url.present? %>
 <% content_for :og_type, "article" %>
+<% content_for :jsonld do %><script type="application/ld+json"><%= raw({ "@context" => "https://schema.org", "@type" => "Article", "headline" => @post.title, "description" => @post.summary.to_s, "datePublished" => @post.published_at.iso8601, "dateModified" => (@post.updated_at || @post.published_at).iso8601, "author" => { "@type" => "Person", "name" => @post.author.presence || "Troy M. Pearsall" }, "publisher" => { "@type" => "Organization", "name" => "Parallex", "logo" => { "@type" => "ImageObject", "url" => "#{request.base_url}/logo-200-v2.jpg" } }, "mainEntityOfPage" => "#{request.base_url}#{post_path(@post)}" }.merge(@post.image_url.present? ? { "image" => [@post.image_url] } : {}).to_json.gsub("<", "\\u003c")) %></script><% end %>
 <div class="post-hero"><div class="wrap">
   <p class="crumbs"><%= link_to "Home", root_path %> / <%= link_to "Blog", posts_path %></p>
   <% if @post.tags.to_a.any? %><ul class="chips"><% @post.tags.each do |t| %><li><%= link_to t, posts_path(tag: t), class: "chip" %></li><% end %></ul><% end %>
   <h1><%= @post.title %></h1>
   <p class="muted"><%= @post.published_at.strftime("%B %-d, %Y") %> · <%= @post.author.presence || "Troy M. Pearsall" %> · <%= reading_minutes(@post.body) %> min read</p>
 </div></div>
-<% if @post.image_url.present? %><div class="post-cover"><img src="<%= @post.image_url %>" alt=""></div><% end %>
+<% if @post.image_url.present? %><div class="post-cover"><img src="<%= @post.image_url %>" alt="Cover illustration for: <%= @post.title %>"></div><% end %>
 <article class="post-body">
   <%= @post.body.include?("<p>") ? sanitize(@post.body, tags: %w[p ol ul li strong em a sup sub img figure figcaption div iframe table thead tbody tr th td h2 h3 blockquote br video], attributes: %w[href src alt class id title allow allowfullscreen loading referrerpolicy controls preload playsinline poster]) : simple_format(@post.body) %>
   <div class="cta-band">

@@ -4,6 +4,8 @@ Rails.application.routes.draw do
   get "about", to: "pages#about"
   get "privacy", to: "pages#privacy"
   get "terms", to: "pages#terms"
+  get "sitemap.xml", to: "posts#sitemap", defaults: { format: "xml" }
+  get "feed.xml", to: "posts#feed", defaults: { format: "xml" }
   resources :posts, only: %i[index show], path: "blog"
   get "writing", to: redirect("/blog")
   get "writing/:id", to: redirect("/blog/%{id}")
