@@ -22,9 +22,10 @@
   <meta name="twitter:image" content="<%= og_image %>">
   <link rel="canonical" href="<%= request.base_url + request.path %>">
   <link rel="alternate" type="application/rss+xml" title="Parallex blog" href="<%= request.base_url %>/feed.xml">
-  <link rel="icon" href="/logo-200-v2.jpg">
-  <link rel="apple-touch-icon" href="/logo-200-v2.jpg">
-  <script type="application/ld+json"><%= raw({ "@context" => "https://schema.org", "@type" => "Organization", "name" => "Parallex", "legalName" => "Parallex LLC", "url" => "#{request.base_url}/", "logo" => "#{request.base_url}/logo-200-v2.jpg", "description" => site_desc, "foundingDate" => "2009" }.to_json.gsub("<", "\\u003c")) %></script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json"><%= raw({ "@context" => "https://schema.org", "@type" => "Organization", "name" => "Parallex", "legalName" => "Parallex LLC", "url" => "#{request.base_url}/", "logo" => "#{request.base_url}/logo-512.jpg", "description" => site_desc, "foundingDate" => "2009" }.to_json.gsub("<", "\\u003c")) %></script>
   <%= yield :jsonld %>
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
@@ -36,7 +37,7 @@
 <body>
   <header class="top">
     <div class="wrap bar">
-      <a class="brand" href="<%= root_path %>"><img class="mark" src="/logo-200-v2.jpg" alt="Parallex" width="56" height="56"></a>
+      <a class="brand" href="<%= root_path %>"><img class="logo" src="/logo-horizontal-white.png" alt="Parallex" width="211" height="48"></a>
       <nav>
         <%= link_to "How I work", how_path %>
         <%= link_to "About", about_path %>

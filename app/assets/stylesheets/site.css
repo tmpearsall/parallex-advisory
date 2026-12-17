@@ -26,6 +26,7 @@ em{font-style:italic}
 .bar{display:flex;align-items:center;justify-content:space-between;height:76px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .mark{display:block;border-radius:8px;width:44px;height:44px;object-fit:cover}
+.logo{display:block;height:44px;width:auto}
 nav{display:flex;align-items:center;gap:30px;font-size:14.5px;font-weight:500;letter-spacing:.01em}
 nav a{color:var(--ink);text-decoration:none}
 nav a:hover{color:var(--brass)}
