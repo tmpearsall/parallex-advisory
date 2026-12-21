@@ -1,0 +1,76 @@
+<% content_for :title, "Technical due diligence before you invest" %>
+<% content_for :description, "An independent technical review of the company behind your deal, in plain language. Fixed scope and fee, in writing. Engagements start at $5,000. Diligence work since 2003." %>
+<% ad_source = { "linkedin" => "linkedin-ad", "google" => "google-ad" }[params[:utm_source].to_s] %>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Technical due diligence for private investors</p>
+    <h1>Before you invest, get an independent look at the <em>technology</em>.</h1>
+    <p>Early-stage deals fail more often than they succeed. I review the team and the product behind yours, then explain what I found in plain language. The scope and the fee are fixed in writing before any work starts.</p>
+    <div class="actions">
+      <%= link_to "Tell me about your deal", "#request", class: "btn" %>
+      <%= link_to "What a review covers", post_path("what-a-5000-due-diligence-review-covers"), class: "btn ghost" %>
+    </div>
+  </div>
+  <ul class="assure" aria-label="What you can rely on">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span><b>A memo you can read</b>Plain language, and I walk you through it.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Diligence since 2003</b>Careful work for people investing their own money.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg><span><b>Starts at $5,000</b>Fixed fee, agreed in writing. It never depends on whether you invest.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Every expert signs an NDA</b>Your deal stays between us.</span></li>
+  </ul>
+</div></section>
+
+<section class="block"><div class="wrap prose">
+  <div class="eyebrow">What the review answers</div>
+  <h2>The demo is polished. The sponsor's own diligence is often the only technical review the deal gets.</h2>
+  <p>You get a written memo that says:</p>
+  <ul>
+    <li>what is real and what is only a demo;</li>
+    <li>what breaks as the business grows;</li>
+    <li>what it costs to fix;</li>
+    <li>whether the team can deliver what it has promised;</li>
+    <li>what to ask the sponsor or the founders next.</li>
+  </ul>
+  <p>It is written to hold up in a disagreement between partners, and to make sense to a lender or a board.</p>
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <div class="cols">
+    <div class="card"><h3>1. A first conversation</h3><p>You tell me about the deal. I tell you whether a technical review would change your decision, and what it would cover. There is no charge for this conversation.</p></div>
+    <div class="card"><h3>2. A fixed scope and fee</h3><p>Before any work starts you know what I will review, what I will not, how long it takes and what it costs. Engagements start at $5,000. The fee scales with the size of the investment under review. It never depends on whether you invest.</p></div>
+    <div class="card"><h3>3. The review and the memo</h3><p>We read what the company has built, test what it claims, and ask the questions that slides do not answer. Then I walk you through the memo on a call. <%= link_to "Read how a review is done.", post_path("how-technical-diligence-is-done") %></p></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap prose">
+  <div class="eyebrow">Who this is for</div>
+  <h2>Angels, family offices, and the people who run them.</h2>
+  <p>You have chosen to invest privately without a technical team of your own. I review the technology. I do not review the accounting or the legal terms, and I do not invest alongside my clients.</p>
+</div></section>
+
+<div class="page" id="request"><div class="wrap split">
+  <%= form_with model: Lead.new, url: introduction_path, class: "intro" do |f| %>
+    <h2>Tell me about the deal</h2>
+    <p class="hint">I read every note myself and reply personally. The first conversation is free.</p>
+    <%= f.text_field :website, class: "hp", tabindex: -1, autocomplete: "off" %>
+    <%= hidden_field_tag :source, ad_source if ad_source %>
+    <%= f.label :name, "Your name" %><%= f.text_field :name, required: true %>
+    <%= f.label :email, "Email" %><%= f.email_field :email, required: true %>
+    <%= f.label :organization, "Organization (optional)" %><%= f.text_field :organization %>
+    <%= f.label :message, "What deal are you weighing?" %>
+    <p class="hint">The company, the stage, and what worries you about it. A few lines is enough.</p>
+    <%= f.text_area :message, rows: 5, required: true %>
+    <p><%= f.submit "Send", class: "btn" %></p>
+  <% end %>
+
+  <aside class="side card">
+    <h3>What to expect</h3>
+    <ul class="facts">
+      <li><b>A personal reply</b>I read every note myself.</li>
+      <li><b>No charge</b>for the first conversation.</li>
+      <li><b>Discretion</b>Your deal stays between us.</li>
+      <li><b>Prefer to talk?</b><a href="mailto:troy@parallexllc.com">troy@parallexllc.com</a> or <a href="tel:+17035976036">703-597-6036</a></li>
+    </ul>
+  </aside>
+</div></div>

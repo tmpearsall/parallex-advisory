@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   root "pages#home"
   get "how-i-work", to: "pages#how", as: :how
+  get "technical-diligence", to: "pages#diligence", as: :diligence
   get "about", to: "pages#about"
   get "privacy", to: "pages#privacy"
   get "terms", to: "pages#terms"

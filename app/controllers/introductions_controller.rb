@@ -1,4 +1,6 @@
 class IntroductionsController < ApplicationController
+  AD_SOURCES = %w[linkedin-ad google-ad].freeze # set by the /technical-diligence page; anything else is recorded as "site"
+
   def new
     @lead = Lead.new
   end
@@ -6,7 +8,7 @@ class IntroductionsController < ApplicationController
   def create
     @lead = Lead.new(params.require(:lead).permit(:name, :email, :organization, :role_title, :investor_type, :family_goal, :message, :website))
     return redirect_to(thanks_introduction_path) if @lead.website.present? # bots fill the hidden field
-    @lead.source = "site"
+    @lead.source = AD_SOURCES.include?(params[:source].to_s) ? params[:source].to_s : "site"
     if @lead.save
       begin
         LeadMailer.new_lead(@lead).deliver_now

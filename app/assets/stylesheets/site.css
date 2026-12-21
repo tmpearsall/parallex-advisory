@@ -220,6 +220,7 @@ a.chip,.chip{background:#f8e4dc;color:#7a2a3e}
 .chip.on{background:#6d1a3c;color:#fff}
 label{color:var(--cream)}
 form.intro label{color:#6d1a3c}
+form.intro h2{color:#6d1a3c}
 .foot{background:var(--bgc-3);color:#e6cbd3;border-top:1px solid rgba(255,255,255,.1)}
 .foot a{color:var(--gold)}.foot a:hover{color:var(--gold-2)}
 .foot h4{color:var(--cream)}
