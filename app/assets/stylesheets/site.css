@@ -252,3 +252,8 @@ sup .cite,.post-body sup a{color:var(--gold)}
 .card .portrait-fig figcaption{color:#6b5a60}
 .errors{color:#5a2418}
 input,select,textarea{color:#2a1f24}
+
+/* ===== Hero banner: the cranberry-and-gold drawing sits on the right; text stays on the clear left ===== */
+.hero{background:linear-gradient(90deg,rgba(52,10,30,.5) 0%,rgba(52,10,30,.12) 55%,rgba(52,10,30,0) 100%),url(/hero-bg.jpg) right center/cover no-repeat,#4f1230}
+.hero .assure{background:rgba(42,8,24,.66);border-radius:14px;padding:26px 28px 26px 30px;border-left:2px solid var(--gold);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@media(max-width:900px){.hero{background:linear-gradient(180deg,rgba(52,10,30,.72),rgba(52,10,30,.55)),url(/hero-bg.jpg) 70% center/cover no-repeat,#4f1230}.hero .assure{padding:22px 22px}}
