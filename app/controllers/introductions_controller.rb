@@ -7,7 +7,7 @@ class IntroductionsController < ApplicationController
 
   def create
     @lead = Lead.new(params.require(:lead).permit(:name, :email, :organization, :role_title, :investor_type, :family_goal, :message, :website))
-    return redirect_to(thanks_introduction_path) if @lead.website.present? # bots fill the hidden field
+    return redirect_to(root_path) if @lead.website.present? # bots fill the hidden field; keep them off the thank-you page so they are not counted as leads
     @lead.source = AD_SOURCES.include?(params[:source].to_s) ? params[:source].to_s : "site"
     if @lead.save
       begin
