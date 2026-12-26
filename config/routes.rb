@@ -1,5 +1,11 @@
 Rails.application.routes.draw do
   root "pages#home"
+  # Addresses from the pre-rebuild static site. Permanent redirects keep their search ranking and bookmarks.
+  # They sit above the page routes so /about.html and /blog.html redirect instead of rendering a duplicate page.
+  get "index.html", to: redirect("/", status: 301)
+  get "about.html", to: redirect("/about", status: 301)
+  get "blog.html", to: redirect("/blog", status: 301)
+  get "contact.html", to: redirect("/introduction/new", status: 301)
   get "how-i-work", to: "pages#how", as: :how
   get "technical-diligence", to: "pages#diligence", as: :diligence
   get "about", to: "pages#about"
