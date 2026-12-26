@@ -9,12 +9,12 @@
     gtag('config', 'G-QTMBBNYQ1T'); // Google Analytics 4: Parallex Website
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QTMBBNYQ1T"></script>
-  <title><%= content_for?(:title) ? "#{yield(:title)} · Parallex" : "Parallex — Technical leadership for investors" %></title>
+  <title><%= content_for?(:title) ? safe_join([yield(:title), " · Parallex"]) : "Parallex — Technical leadership for investors" %></title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <% site_desc = "Technical diligence and fractional CTO leadership for family offices and the businesses they back." %>
   <meta name="description" content="<%= content_for?(:description) ? content_for(:description) : site_desc %>">
   <%# Link previews (LinkedIn, Facebook, X): a post sets its own image with content_for :og_image; every other page uses the logo. %>
-  <% og_title = content_for?(:title) ? "#{content_for(:title)} · Parallex" : "Parallex — Technical leadership for investors" %>
+  <% og_title = content_for?(:title) ? safe_join([content_for(:title), " · Parallex"]) : "Parallex — Technical leadership for investors" %>
   <% og_desc = content_for?(:description) ? content_for(:description) : site_desc %>
   <% og_image = content_for?(:og_image) ? content_for(:og_image).to_s : "#{request.base_url}/og-default.png" %>
   <% og_image = request.base_url + og_image if og_image.start_with?("/") %>
