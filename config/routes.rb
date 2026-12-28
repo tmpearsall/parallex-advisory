@@ -8,6 +8,7 @@ Rails.application.routes.draw do
   get "contact.html", to: redirect("/introduction/new", status: 301)
   get "how-i-work", to: "pages#how", as: :how
   get "technical-diligence", to: "pages#diligence", as: :diligence
+  get "private-ai", to: "pages#private_ai", as: :private_ai
   get "about", to: "pages#about"
   get "privacy", to: "pages#privacy"
   get "terms", to: "pages#terms"

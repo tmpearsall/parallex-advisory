@@ -1,0 +1,67 @@
+<% content_for :title, "Private AI for family offices — early access" %>
+<% content_for :description, "Open AI models run for your office on hardware Parallex owns, not on a public chatbot service. Early access list now open. Not live yet." %>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Early access · Private AI for family offices</p>
+    <h1>AI for your office, run on hardware <em>Parallex owns</em>.</h1>
+    <p>Many offices are told to keep deal papers out of public chatbots. I am setting up open AI models on machines Parallex owns and runs, so your staff can search, summarize and ask questions without sending documents to a chatbot company. It is not running yet. People on this list are first in line.</p>
+    <div class="actions">
+      <%= link_to "Join the early-access list", "#request", class: "btn" %>
+    </div>
+  </div>
+  <ul class="assure" aria-label="What you can rely on">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="6" rx="1"/><rect x="4" y="13" width="16" height="6" rx="1"/><path d="M8 8h.01M8 16h.01"/></svg><span><b>Hardware Parallex owns</b>Not a reseller of someone else's AI service.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Kept apart</b>Your material is kept separate from my other businesses.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Run by an operator</b>I have run managed hosting businesses before.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg><span><b>No price yet</b>I will set it with the first few offices, in writing.</span></li>
+  </ul>
+</div></section>
+
+<section class="block"><div class="wrap prose">
+  <div class="eyebrow">What it is</div>
+  <h2>A private AI assistant, hosted for you.</h2>
+  <p>I choose the open models, run them on machines Parallex owns, and keep them updated. Your staff use them through a simple web page. You do not buy graphics cards, and you do not hire a systems team.</p>
+  <p>Open models are good. They are not the best AI available. For some work, such as careful writing, a hosted service is still better. I will tell you which is which before you commit to anything.</p>
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <div class="eyebrow">How it will work</div>
+  <div class="cols">
+    <div class="card"><h3>1. A first conversation</h3><p>You tell me what the office would use it for. I tell you whether a private model can do that job today. There is no charge for this conversation.</p></div>
+    <div class="card"><h3>2. A small trial</h3><p>A few people use it on real work. We see what it does well and where it falls short.</p></div>
+    <div class="card"><h3>3. Terms in writing</h3><p>You know what it costs, what it covers and who can see what, before you rely on it.</p></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap prose">
+  <div class="eyebrow">Who this is for</div>
+  <h2>Offices that want AI without handing over their papers.</h2>
+  <p>Parallex works for angels, family offices and the people who run them. This is the same relationship with one more service: the technical side of a private office, now including AI. Rules about client and deal information differ from office to office. Check yours with your own counsel.</p>
+</div></section>
+
+<div class="page" id="request"><div class="wrap split">
+  <%= form_with model: Lead.new, url: introduction_path, class: "intro" do |f| %>
+    <h2>Join the early-access list</h2>
+    <p class="hint">I read every note myself and reply personally. Joining the list costs nothing and commits you to nothing.</p>
+    <%= f.text_field :website, class: "hp", tabindex: -1, autocomplete: "off" %>
+    <%= hidden_field_tag :source, "ai-waitlist" %>
+    <%= f.label :name, "Your name" %><%= f.text_field :name, required: true %>
+    <%= f.label :email, "Email" %><%= f.email_field :email, required: true %>
+    <%= f.label :organization, "Organization (optional)" %><%= f.text_field :organization %>
+    <%= f.label :message, "What would your office use it for?" %>
+    <p class="hint">Reading deal documents, searching old files, drafting notes. A few lines is enough.</p>
+    <%= f.text_area :message, rows: 5, required: true %>
+    <p><%= f.submit "Join the list", class: "btn" %></p>
+  <% end %>
+
+  <aside class="side card">
+    <h3>What to expect</h3>
+    <ul class="facts">
+      <li><b>Not live yet</b>The list tells me how many offices want this before I size the hardware.</li>
+      <li><b>A personal reply</b>I read every note myself.</li>
+      <li><b>Discretion</b>What you tell me stays between us.</li>
+      <li><b>Prefer to talk?</b><a href="mailto:troy@parallexllc.com">troy@parallexllc.com</a> or <a href="tel:+17035976036">703-597-6036</a></li>
+    </ul>
+  </aside>
+</div></div>

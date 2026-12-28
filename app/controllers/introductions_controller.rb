@@ -1,5 +1,5 @@
 class IntroductionsController < ApplicationController
-  AD_SOURCES = %w[linkedin-ad google-ad].freeze # set by the /technical-diligence page; anything else is recorded as "site"
+  AD_SOURCES = %w[linkedin-ad google-ad ai-waitlist].freeze # set by the /technical-diligence and /private-ai pages; anything else is recorded as "site"
 
   def new
     @lead = Lead.new
